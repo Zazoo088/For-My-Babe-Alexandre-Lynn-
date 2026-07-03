@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Toi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, black, #4b006e);
+    color: white;
+    text-align: center;
+}
+
+section {display:none; padding:40px;}
+.active {display:block;}
+
+button{
+padding:12px 20px;
+margin:10px;
+border-radius:20px;
+border:none;
+cursor:pointer;
+}
+
+.pink{background:#ff4fd8;color:white;}
+.dark{background:black;color:white;border:1px solid #ff4fd8;}
+
+textarea{
+width:80%;
+height:100px;
+margin-top:10px;
+}
+
+img{
+width:250px;
+border-radius:15px;
+margin:10px;
+}
+
+.heart{
+position:fixed;
+color:#ff4fd8;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<section id="p1" class="active">
+<h2>Cantique 8:7 ❤️</h2>
+<p>Les grandes eaux ne peuvent éteindre l'amour...</p>
+
+<img src="photo1.jpg">
+
+<br>
+<button class="pink" onclick="music()">🎵 Jwe mizik</button>
+<button class="pink" onclick="next(2)">Commencer ❤️</button>
+</section>
+
+<!-- READY -->
+<section id="p2">
+<h1>T’es prête ? 🥺❤️</h1>
+<button class="pink" onclick="next(3)">Ohh Yes 💖</button>
+<button class="dark" onclick="alert('Donne-moi une chance 😄')">No</button>
+</section>
+
+<!-- LETTER -->
+<section id="p3">
+<h2>💌 Lettre</h2>
+
+<p id="letter"></p>
+
+<button class="pink" onclick="next(4)">Continuer</button>
+</section>
+
+<!-- Q1 -->
+<section id="p4">
+<h2>Continuer avec moi ? ❤️</h2>
+<button class="pink" onclick="next(5)">Oui pour toujours</button>
+<button class="pink" onclick="next(5)">Bien sûr 😍</button>
+</section>
+
+<!-- Q2 -->
+<section id="p5">
+<h3>Changer quoi dans relation ?</h3>
+<textarea></textarea>
+<button class="pink" onclick="next(6)">Suivant</button>
+</section>
+
+<!-- Q3 -->
+<section id="p6">
+<h3>Changer quoi en moi ?</h3>
+<textarea></textarea>
+<button class="pink" onclick="next(7)">Suivant</button>
+</section>
+
+<!-- Q4 -->
+<section id="p7">
+<h3>Pourquoi m’aimes-tu ? ❤️</h3>
+<textarea></textarea>
+<button class="pink" onclick="next(8)">Suivant</button>
+</section>
+
+<!-- Q5 -->
+<section id="p8">
+<h3>Pourquoi m’as-tu choisi ? 🥺❤️</h3>
+<textarea></textarea>
+<button class="pink" onclick="next(9)">Fin</button>
+</section>
+
+<!-- FINAL -->
+<section id="p9">
+<h2>💖 Merci ❤️</h2>
+<img src="photo2.jpg">
+<p>Je t’aime pour toujours ❤️</p>
+</section>
+
+<script>
+
+function next(n){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+if(n==3)type();
+if(n==9)hearts();
+}
+
+// MUSIC (mete youtube link ou)
+function music(){
+window.open("https://www.youtube.com", "_blank");
+}
+
+// LETTER
+let text = `Te rencontrer et t’avoir dans ma vie est mon plus grand bonheur...
+
+Je t’aime ❤️
+
+Isaac.K`;
+
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+
+// HEARTS
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.classList.add("heart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+}
+
+</script>
+
+</body>
+</html>
